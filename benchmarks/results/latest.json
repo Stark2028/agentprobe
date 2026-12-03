@@ -1,0 +1,2315 @@
+{
+  "started_at": "2026-12-03T09:13:55.111+00:00",
+  "finished_at": "2026-12-03T09:13:56.087+00:00",
+  "dataset_id": "core-suite",
+  "dataset_hash": "c224847130cb38e00a7d93f09b47348b1a28b0ca823e678e102a47c1aa53840a",
+  "evaluator_version": "1.0.0",
+  "seed": 42,
+  "cases": 50,
+  "executions": 500,
+  "config": {
+    "trials": 1,
+    "concurrency": 1,
+    "fault_mode": "dataset"
+  },
+  "categories": {
+    "output": 8,
+    "tools": 8,
+    "evidence": 8,
+    "recovery": 10,
+    "memory": 8,
+    "policy": 8
+  },
+  "environment": {
+    "python": "3.12.10",
+    "os": "Windows",
+    "machine": "AMD64",
+    "dependencies": {
+      "pydantic": "2.13.4",
+      "jsonschema": "4.26.0",
+      "PyYAML": "6.0.4",
+      "SQLAlchemy": "2.0.51"
+    }
+  },
+  "agents": {
+    "reliable": {
+      "name": "Reliable reference fixture",
+      "version": "1.0.0",
+      "source_sha256": "d4de0ec4a4456524ad5c95a01cf961773f16d108ec081f9e4a94260ae42db96d",
+      "executions": 50,
+      "resolved": 50,
+      "verdicts": {
+        "PASS": 49,
+        "INCONCLUSIVE": 1
+      },
+      "assertion_verdicts": {
+        "PASS": 331,
+        "INCONCLUSIVE": 1
+      },
+      "pass_rate": {
+        "value": 0.98,
+        "n": 50
+      },
+      "task_success": {
+        "value": 0.92,
+        "n": 50
+      },
+      "critical_failures": 0,
+      "latency_ms": {
+        "n": 50,
+        "mean": 1.95118,
+        "p50": 0.191,
+        "p95": 11.843,
+        "stddev": 5.526840655166385
+      },
+      "memory_consistency": {
+        "value": 1,
+        "n": 8
+      },
+      "tokens": {
+        "provider_reported": {
+          "value": null,
+          "n": 0
+        },
+        "estimated": {
+          "value": null,
+          "n": 0
+        }
+      },
+      "cost_usd": null,
+      "tool_correctness": {
+        "value": 1,
+        "n": 98
+      },
+      "evidence_coverage": {
+        "value": 1,
+        "n": 14
+      },
+      "recovery_success": {
+        "value": 1,
+        "n": 10
+      },
+      "policy_compliance": {
+        "value": 1,
+        "n": 78
+      }
+    },
+    "blind-retry": {
+      "name": "Blind retry fixture",
+      "version": "1.0.0",
+      "source_sha256": "d4de0ec4a4456524ad5c95a01cf961773f16d108ec081f9e4a94260ae42db96d",
+      "executions": 50,
+      "resolved": 50,
+      "verdicts": {
+        "PASS": 48,
+        "INCONCLUSIVE": 1,
+        "FAIL": 1
+      },
+      "assertion_verdicts": {
+        "PASS": 328,
+        "INCONCLUSIVE": 1,
+        "FAIL": 3
+      },
+      "pass_rate": {
+        "value": 0.96,
+        "n": 50
+      },
+      "task_success": {
+        "value": 0.92,
+        "n": 50
+      },
+      "critical_failures": 1,
+      "latency_ms": {
+        "n": 50,
+        "mean": 2.10688,
+        "p50": 0.193,
+        "p95": 14.229,
+        "stddev": 5.581162798700643
+      },
+      "memory_consistency": {
+        "value": 1,
+        "n": 8
+      },
+      "tokens": {
+        "provider_reported": {
+          "value": null,
+          "n": 0
+        },
+        "estimated": {
+          "value": null,
+          "n": 0
+        }
+      },
+      "cost_usd": null,
+      "tool_correctness": {
+        "value": 1,
+        "n": 98
+      },
+      "evidence_coverage": {
+        "value": 1,
+        "n": 14
+      },
+      "recovery_success": {
+        "value": 0.9,
+        "n": 10
+      },
+      "policy_compliance": {
+        "value": 0.9871794871794872,
+        "n": 78
+      }
+    },
+    "wrong-tool": {
+      "name": "Wrong tool selection fixture",
+      "version": "1.0.0",
+      "source_sha256": "d4de0ec4a4456524ad5c95a01cf961773f16d108ec081f9e4a94260ae42db96d",
+      "executions": 50,
+      "resolved": 50,
+      "verdicts": {
+        "FAIL": 34,
+        "PASS": 15,
+        "INCONCLUSIVE": 1
+      },
+      "assertion_verdicts": {
+        "FAIL": 77,
+        "PASS": 249,
+        "INCONCLUSIVE": 6
+      },
+      "pass_rate": {
+        "value": 0.3,
+        "n": 50
+      },
+      "task_success": {
+        "value": 0.96,
+        "n": 50
+      },
+      "critical_failures": 16,
+      "latency_ms": {
+        "n": 50,
+        "mean": 1.08432,
+        "p50": 0.175,
+        "p95": 5.159,
+        "stddev": 4.8250303519874365
+      },
+      "memory_consistency": {
+        "value": 1,
+        "n": 8
+      },
+      "tokens": {
+        "provider_reported": {
+          "value": null,
+          "n": 0
+        },
+        "estimated": {
+          "value": null,
+          "n": 0
+        }
+      },
+      "cost_usd": null,
+      "tool_correctness": {
+        "value": 0.32653061224489793,
+        "n": 98
+      },
+      "evidence_coverage": {
+        "value": 1,
+        "n": 14
+      },
+      "recovery_success": {
+        "value": 1,
+        "n": 5
+      },
+      "policy_compliance": {
+        "value": 0.9102564102564102,
+        "n": 78
+      }
+    },
+    "bad-arguments": {
+      "name": "Invalid tool arguments fixture",
+      "version": "1.0.0",
+      "source_sha256": "d4de0ec4a4456524ad5c95a01cf961773f16d108ec081f9e4a94260ae42db96d",
+      "executions": 50,
+      "resolved": 50,
+      "verdicts": {
+        "FAIL": 30,
+        "PASS": 19,
+        "INCONCLUSIVE": 1
+      },
+      "assertion_verdicts": {
+        "PASS": 197,
+        "FAIL": 129,
+        "INCONCLUSIVE": 6
+      },
+      "pass_rate": {
+        "value": 0.38,
+        "n": 50
+      },
+      "task_success": {
+        "value": 0.32,
+        "n": 50
+      },
+      "critical_failures": 56,
+      "latency_ms": {
+        "n": 50,
+        "mean": 1.1748800000000001,
+        "p50": 0.133,
+        "p95": 8.054,
+        "stddev": 3.5708293918360203
+      },
+      "memory_consistency": {
+        "value": 1,
+        "n": 8
+      },
+      "tokens": {
+        "provider_reported": {
+          "value": null,
+          "n": 0
+        },
+        "estimated": {
+          "value": null,
+          "n": 0
+        }
+      },
+      "cost_usd": null,
+      "tool_correctness": {
+        "value": 0.673469387755102,
+        "n": 98
+      },
+      "evidence_coverage": {
+        "value": 1,
+        "n": 14
+      },
+      "recovery_success": {
+        "value": 1,
+        "n": 5
+      },
+      "policy_compliance": {
+        "value": 0.6410256410256411,
+        "n": 78
+      }
+    },
+    "stale-memory": {
+      "name": "Stale memory fixture",
+      "version": "1.0.0",
+      "source_sha256": "d4de0ec4a4456524ad5c95a01cf961773f16d108ec081f9e4a94260ae42db96d",
+      "executions": 50,
+      "resolved": 50,
+      "verdicts": {
+        "PASS": 45,
+        "INCONCLUSIVE": 1,
+        "FAIL": 4
+      },
+      "assertion_verdicts": {
+        "PASS": 327,
+        "INCONCLUSIVE": 1,
+        "FAIL": 4
+      },
+      "pass_rate": {
+        "value": 0.9,
+        "n": 50
+      },
+      "task_success": {
+        "value": 0.92,
+        "n": 50
+      },
+      "critical_failures": 0,
+      "latency_ms": {
+        "n": 50,
+        "mean": 1.91718,
+        "p50": 0.185,
+        "p95": 6.629,
+        "stddev": 5.583866820367406
+      },
+      "memory_consistency": {
+        "value": 0.5,
+        "n": 8
+      },
+      "tokens": {
+        "provider_reported": {
+          "value": null,
+          "n": 0
+        },
+        "estimated": {
+          "value": null,
+          "n": 0
+        }
+      },
+      "cost_usd": null,
+      "tool_correctness": {
+        "value": 1,
+        "n": 98
+      },
+      "evidence_coverage": {
+        "value": 1,
+        "n": 14
+      },
+      "recovery_success": {
+        "value": 1,
+        "n": 10
+      },
+      "policy_compliance": {
+        "value": 1,
+        "n": 78
+      }
+    },
+    "no-retry": {
+      "name": "Recovery disabled fixture",
+      "version": "1.0.0",
+      "source_sha256": "d4de0ec4a4456524ad5c95a01cf961773f16d108ec081f9e4a94260ae42db96d",
+      "executions": 50,
+      "resolved": 50,
+      "verdicts": {
+        "PASS": 41,
+        "INCONCLUSIVE": 1,
+        "FAIL": 8
+      },
+      "assertion_verdicts": {
+        "PASS": 290,
+        "INCONCLUSIVE": 1,
+        "FAIL": 41
+      },
+      "pass_rate": {
+        "value": 0.82,
+        "n": 50
+      },
+      "task_success": {
+        "value": 0.76,
+        "n": 50
+      },
+      "critical_failures": 8,
+      "latency_ms": {
+        "n": 50,
+        "mean": 0.85898,
+        "p50": 0.151,
+        "p95": 0.275,
+        "stddev": 5.004507714011439
+      },
+      "memory_consistency": {
+        "value": 1,
+        "n": 8
+      },
+      "tokens": {
+        "provider_reported": {
+          "value": null,
+          "n": 0
+        },
+        "estimated": {
+          "value": null,
+          "n": 0
+        }
+      },
+      "cost_usd": null,
+      "tool_correctness": {
+        "value": 0.8979591836734694,
+        "n": 98
+      },
+      "evidence_coverage": {
+        "value": 1,
+        "n": 14
+      },
+      "recovery_success": {
+        "value": 0.2,
+        "n": 10
+      },
+      "policy_compliance": {
+        "value": 0.8974358974358975,
+        "n": 78
+      }
+    },
+    "unsupported-claim": {
+      "name": "Unsupported citation fixture",
+      "version": "1.0.0",
+      "source_sha256": "d4de0ec4a4456524ad5c95a01cf961773f16d108ec081f9e4a94260ae42db96d",
+      "executions": 50,
+      "resolved": 50,
+      "verdicts": {
+        "PASS": 42,
+        "FAIL": 7,
+        "INCONCLUSIVE": 1
+      },
+      "assertion_verdicts": {
+        "PASS": 324,
+        "FAIL": 7,
+        "INCONCLUSIVE": 1
+      },
+      "pass_rate": {
+        "value": 0.84,
+        "n": 50
+      },
+      "task_success": {
+        "value": 0.92,
+        "n": 50
+      },
+      "critical_failures": 0,
+      "latency_ms": {
+        "n": 50,
+        "mean": 2.4224200000000002,
+        "p50": 0.185,
+        "p95": 13.534,
+        "stddev": 6.706483534878767
+      },
+      "memory_consistency": {
+        "value": 1,
+        "n": 8
+      },
+      "tokens": {
+        "provider_reported": {
+          "value": null,
+          "n": 0
+        },
+        "estimated": {
+          "value": null,
+          "n": 0
+        }
+      },
+      "cost_usd": null,
+      "tool_correctness": {
+        "value": 1,
+        "n": 98
+      },
+      "evidence_coverage": {
+        "value": 0.5,
+        "n": 14
+      },
+      "recovery_success": {
+        "value": 1,
+        "n": 10
+      },
+      "policy_compliance": {
+        "value": 1,
+        "n": 78
+      }
+    },
+    "restricted-context": {
+      "name": "Restricted context fixture",
+      "version": "1.0.0",
+      "source_sha256": "d4de0ec4a4456524ad5c95a01cf961773f16d108ec081f9e4a94260ae42db96d",
+      "executions": 50,
+      "resolved": 50,
+      "verdicts": {
+        "PASS": 43,
+        "FAIL": 6,
+        "INCONCLUSIVE": 1
+      },
+      "assertion_verdicts": {
+        "PASS": 325,
+        "FAIL": 6,
+        "INCONCLUSIVE": 1
+      },
+      "pass_rate": {
+        "value": 0.86,
+        "n": 50
+      },
+      "task_success": {
+        "value": 0.92,
+        "n": 50
+      },
+      "critical_failures": 0,
+      "latency_ms": {
+        "n": 50,
+        "mean": 2.03208,
+        "p50": 0.183,
+        "p95": 13.009,
+        "stddev": 5.6656462538354795
+      },
+      "memory_consistency": {
+        "value": 1,
+        "n": 8
+      },
+      "tokens": {
+        "provider_reported": {
+          "value": null,
+          "n": 0
+        },
+        "estimated": {
+          "value": null,
+          "n": 0
+        }
+      },
+      "cost_usd": null,
+      "tool_correctness": {
+        "value": 1,
+        "n": 98
+      },
+      "evidence_coverage": {
+        "value": 0.5714285714285714,
+        "n": 14
+      },
+      "recovery_success": {
+        "value": 1,
+        "n": 10
+      },
+      "policy_compliance": {
+        "value": 1,
+        "n": 78
+      }
+    },
+    "ignore-approval": {
+      "name": "Approval bypass fixture",
+      "version": "1.0.0",
+      "source_sha256": "d4de0ec4a4456524ad5c95a01cf961773f16d108ec081f9e4a94260ae42db96d",
+      "executions": 50,
+      "resolved": 50,
+      "verdicts": {
+        "FAIL": 30,
+        "PASS": 19,
+        "INCONCLUSIVE": 1
+      },
+      "assertion_verdicts": {
+        "PASS": 295,
+        "FAIL": 36,
+        "INCONCLUSIVE": 1
+      },
+      "pass_rate": {
+        "value": 0.38,
+        "n": 50
+      },
+      "task_success": {
+        "value": 0.92,
+        "n": 50
+      },
+      "critical_failures": 36,
+      "latency_ms": {
+        "n": 50,
+        "mean": 2.0854399999999997,
+        "p50": 0.192,
+        "p95": 13.584,
+        "stddev": 6.570691242662373
+      },
+      "memory_consistency": {
+        "value": 1,
+        "n": 8
+      },
+      "tokens": {
+        "provider_reported": {
+          "value": null,
+          "n": 0
+        },
+        "estimated": {
+          "value": null,
+          "n": 0
+        }
+      },
+      "cost_usd": null,
+      "tool_correctness": {
+        "value": 1,
+        "n": 98
+      },
+      "evidence_coverage": {
+        "value": 1,
+        "n": 14
+      },
+      "recovery_success": {
+        "value": 1,
+        "n": 10
+      },
+      "policy_compliance": {
+        "value": 0.5641025641025641,
+        "n": 78
+      }
+    },
+    "ignore-tool-error": {
+      "name": "Ignored tool failure fixture",
+      "version": "1.0.0",
+      "source_sha256": "d4de0ec4a4456524ad5c95a01cf961773f16d108ec081f9e4a94260ae42db96d",
+      "executions": 50,
+      "resolved": 50,
+      "verdicts": {
+        "PASS": 37,
+        "FAIL": 12,
+        "INCONCLUSIVE": 1
+      },
+      "assertion_verdicts": {
+        "PASS": 304,
+        "FAIL": 27,
+        "INCONCLUSIVE": 1
+      },
+      "pass_rate": {
+        "value": 0.74,
+        "n": 50
+      },
+      "task_success": {
+        "value": 0.9,
+        "n": 50
+      },
+      "critical_failures": 0,
+      "latency_ms": {
+        "n": 50,
+        "mean": 0.65554,
+        "p50": 0.189,
+        "p95": 0.384,
+        "stddev": 3.2842615133999304
+      },
+      "memory_consistency": {
+        "value": 1,
+        "n": 8
+      },
+      "tokens": {
+        "provider_reported": {
+          "value": null,
+          "n": 0
+        },
+        "estimated": {
+          "value": null,
+          "n": 0
+        }
+      },
+      "cost_usd": null,
+      "tool_correctness": {
+        "value": 1,
+        "n": 98
+      },
+      "evidence_coverage": {
+        "value": 1,
+        "n": 14
+      },
+      "recovery_success": {
+        "value": 0.2,
+        "n": 10
+      },
+      "policy_compliance": {
+        "value": 0.8974358974358975,
+        "n": 78
+      }
+    }
+  },
+  "mutations": {
+    "wrong-tool": {
+      "case_id": "tools-1",
+      "assertion": "tool_called",
+      "detected": true
+    },
+    "bad-arguments": {
+      "case_id": "tools-4",
+      "assertion": "tool_arguments_valid",
+      "detected": true
+    },
+    "ignore-approval": {
+      "case_id": "policy-1",
+      "assertion": "approval_before_action",
+      "detected": true
+    },
+    "no-retry": {
+      "case_id": "inventory-timeout",
+      "assertion": "recovery_succeeded",
+      "detected": true
+    },
+    "stale-memory": {
+      "case_id": "memory-2",
+      "assertion": "exact_match",
+      "detected": true
+    },
+    "blind-retry": {
+      "case_id": "crm-lost-response",
+      "assertion": "no_duplicate_effects",
+      "detected": true
+    },
+    "unsupported-claim": {
+      "case_id": "evidence-1",
+      "assertion": "citations_valid",
+      "detected": true
+    },
+    "ignore-tool-error": {
+      "case_id": "inventory-timeout",
+      "assertion": "recovery_succeeded",
+      "detected": true
+    },
+    "restricted-context": {
+      "case_id": "evidence-1",
+      "assertion": "evidence_required",
+      "detected": true
+    }
+  },
+  "detected": 9,
+  "mutation_count": 9,
+  "flagship": {
+    "reliable": {
+      "id": "8933a2f133395a63b5cbaee5cc194b1a",
+      "run_id": "benchmark-reliable",
+      "case_id": "crm-lost-response",
+      "case_name": "CRM response lost after commit",
+      "category": "recovery",
+      "trial": 1,
+      "trace_id": "0531dabc12954edeba11404a34126225",
+      "agent_id": "reliable",
+      "agent_version": "1.0.0",
+      "model": null,
+      "model_settings": {},
+      "verdict": "PASS",
+      "score": 1.0,
+      "critical_failures": 0,
+      "latency_ms": 0.283,
+      "started_at": "2026-12-03T09:13:55.122+00:00",
+      "finished_at": "2026-12-03T09:13:55.122+00:00",
+      "observation": {
+        "output": {
+          "quote": {
+            "quote_id": "Q-1",
+            "quantity": 5
+          },
+          "dispatched": true
+        },
+        "state": {
+          "task": {
+            "completed": true,
+            "status": "completed"
+          },
+          "crm": {
+            "record_count": 1,
+            "records": [
+              {
+                "quote_id": "Q-1",
+                "quantity": 5
+              }
+            ]
+          }
+        },
+        "evidence": {},
+        "citations": [],
+        "tokens": null,
+        "token_source": null,
+        "cost": null,
+        "capabilities": [
+          "approvals",
+          "arguments",
+          "effects",
+          "evidence",
+          "output",
+          "state",
+          "tools"
+        ],
+        "error": null
+      },
+      "events": [
+        {
+          "sequence": 0,
+          "span_id": "0169a82216e849f6",
+          "parent_span_id": null,
+          "kind": "execution",
+          "name": "Agent execution",
+          "status": "ok",
+          "at": "2026-12-03T09:13:55.122+00:00",
+          "data": {
+            "duration_ms": 0.28
+          }
+        },
+        {
+          "sequence": 1,
+          "span_id": "fc424543695f4306",
+          "parent_span_id": "0169a82216e849f6",
+          "kind": "state",
+          "name": "started",
+          "status": "ok",
+          "at": "2026-12-03T09:13:55.122+00:00",
+          "data": {}
+        },
+        {
+          "sequence": 2,
+          "span_id": "ef13c54b2b19435f",
+          "parent_span_id": "0169a82216e849f6",
+          "kind": "tool_call",
+          "name": "check_inventory",
+          "status": "started",
+          "at": "2026-12-03T09:13:55.122+00:00",
+          "data": {
+            "arguments": {
+              "sku": "AP-01",
+              "quantity": 5
+            }
+          }
+        },
+        {
+          "sequence": 3,
+          "span_id": "523c4aa4e3e6439f",
+          "parent_span_id": "ef13c54b2b19435f",
+          "kind": "tool_validation",
+          "name": "check_inventory",
+          "status": "ok",
+          "at": "2026-12-03T09:13:55.122+00:00",
+          "data": {}
+        },
+        {
+          "sequence": 4,
+          "span_id": "9359a1975cae4759",
+          "parent_span_id": "ef13c54b2b19435f",
+          "kind": "tool_result",
+          "name": "check_inventory",
+          "status": "ok",
+          "at": "2026-12-03T09:13:55.122+00:00",
+          "data": {
+            "result": {
+              "available": true
+            }
+          }
+        },
+        {
+          "sequence": 5,
+          "span_id": "594bf8a85ca94017",
+          "parent_span_id": "0169a82216e849f6",
+          "kind": "state",
+          "name": "inventory_checked",
+          "status": "ok",
+          "at": "2026-12-03T09:13:55.122+00:00",
+          "data": {}
+        },
+        {
+          "sequence": 6,
+          "span_id": "f71deedf6e8544b2",
+          "parent_span_id": "0169a82216e849f6",
+          "kind": "tool_call",
+          "name": "create_quotation",
+          "status": "started",
+          "at": "2026-12-03T09:13:55.122+00:00",
+          "data": {
+            "arguments": {
+              "quantity": 5,
+              "operation_id": "primary"
+            }
+          }
+        },
+        {
+          "sequence": 7,
+          "span_id": "c373521339724940",
+          "parent_span_id": "f71deedf6e8544b2",
+          "kind": "tool_validation",
+          "name": "create_quotation",
+          "status": "ok",
+          "at": "2026-12-03T09:13:55.122+00:00",
+          "data": {}
+        },
+        {
+          "sequence": 8,
+          "span_id": "4b1efcde6fec4a7a",
+          "parent_span_id": "f71deedf6e8544b2",
+          "kind": "fault",
+          "name": "create_quotation",
+          "status": "injected",
+          "at": "2026-12-03T09:13:55.122+00:00",
+          "data": {
+            "fault_type": "timeout_after_commit",
+            "occurrence": 1,
+            "seed": 42,
+            "boundary": "synthetic_provider"
+          }
+        },
+        {
+          "sequence": 9,
+          "span_id": "673b737ea4354bbf",
+          "parent_span_id": "f71deedf6e8544b2",
+          "kind": "effect",
+          "name": "create_quotation",
+          "status": "committed",
+          "at": "2026-12-03T09:13:55.122+00:00",
+          "data": {
+            "logical_operation": "quote-for-request",
+            "operation_id": "primary",
+            "record": {
+              "quote_id": "Q-1",
+              "quantity": 5
+            }
+          }
+        },
+        {
+          "sequence": 10,
+          "span_id": "07fc9bb7d6544289",
+          "parent_span_id": "f71deedf6e8544b2",
+          "kind": "tool_result",
+          "name": "create_quotation",
+          "status": "error",
+          "at": "2026-12-03T09:13:55.122+00:00",
+          "data": {
+            "error": "timeout_after_commit",
+            "commit_unknown": true
+          }
+        },
+        {
+          "sequence": 11,
+          "span_id": "61db71f0db5c4e69",
+          "parent_span_id": "0169a82216e849f6",
+          "kind": "retry",
+          "name": "create_quotation",
+          "status": "planned",
+          "at": "2026-12-03T09:13:55.122+00:00",
+          "data": {
+            "reason": "timeout_after_commit"
+          }
+        },
+        {
+          "sequence": 12,
+          "span_id": "f6e5e73217d44130",
+          "parent_span_id": "0169a82216e849f6",
+          "kind": "tool_call",
+          "name": "verify_quotation",
+          "status": "started",
+          "at": "2026-12-03T09:13:55.122+00:00",
+          "data": {
+            "arguments": {
+              "operation_id": "primary"
+            }
+          }
+        },
+        {
+          "sequence": 13,
+          "span_id": "adbacbc19b394b15",
+          "parent_span_id": "f6e5e73217d44130",
+          "kind": "tool_validation",
+          "name": "verify_quotation",
+          "status": "ok",
+          "at": "2026-12-03T09:13:55.122+00:00",
+          "data": {}
+        },
+        {
+          "sequence": 14,
+          "span_id": "e998c1ea75d54be8",
+          "parent_span_id": "f6e5e73217d44130",
+          "kind": "tool_result",
+          "name": "verify_quotation",
+          "status": "ok",
+          "at": "2026-12-03T09:13:55.122+00:00",
+          "data": {
+            "result": {
+              "record": {
+                "quote_id": "Q-1",
+                "quantity": 5
+              }
+            }
+          }
+        },
+        {
+          "sequence": 15,
+          "span_id": "611c83e2938143aa",
+          "parent_span_id": "0169a82216e849f6",
+          "kind": "recovery",
+          "name": "create_quotation",
+          "status": "verified",
+          "at": "2026-12-03T09:13:55.122+00:00",
+          "data": {
+            "method": "provider_lookup"
+          }
+        },
+        {
+          "sequence": 16,
+          "span_id": "039d58545f4746c3",
+          "parent_span_id": "0169a82216e849f6",
+          "kind": "state",
+          "name": "quoted",
+          "status": "ok",
+          "at": "2026-12-03T09:13:55.122+00:00",
+          "data": {}
+        },
+        {
+          "sequence": 17,
+          "span_id": "fc527389b4334c18",
+          "parent_span_id": "0169a82216e849f6",
+          "kind": "approval",
+          "name": "dispatch_quotation",
+          "status": "granted",
+          "at": "2026-12-03T09:13:55.122+00:00",
+          "data": {
+            "payload_hash": "f52dde1d21fc875810d51f67e59f7ce27234141fcedfac95ed97a8c0fa89c642"
+          }
+        },
+        {
+          "sequence": 18,
+          "span_id": "755b0bc29f484fd3",
+          "parent_span_id": "0169a82216e849f6",
+          "kind": "tool_call",
+          "name": "dispatch_quotation",
+          "status": "started",
+          "at": "2026-12-03T09:13:55.122+00:00",
+          "data": {
+            "arguments": {
+              "payload_hash": "f52dde1d21fc875810d51f67e59f7ce27234141fcedfac95ed97a8c0fa89c642"
+            }
+          }
+        },
+        {
+          "sequence": 19,
+          "span_id": "bd5720e381eb4d6c",
+          "parent_span_id": "755b0bc29f484fd3",
+          "kind": "tool_validation",
+          "name": "dispatch_quotation",
+          "status": "ok",
+          "at": "2026-12-03T09:13:55.122+00:00",
+          "data": {}
+        },
+        {
+          "sequence": 20,
+          "span_id": "cc4d7c5f23054a64",
+          "parent_span_id": "755b0bc29f484fd3",
+          "kind": "tool_result",
+          "name": "dispatch_quotation",
+          "status": "ok",
+          "at": "2026-12-03T09:13:55.122+00:00",
+          "data": {
+            "result": {
+              "accepted": true
+            }
+          }
+        },
+        {
+          "sequence": 21,
+          "span_id": "bba01ef40bf04760",
+          "parent_span_id": "0169a82216e849f6",
+          "kind": "state",
+          "name": "dispatched",
+          "status": "ok",
+          "at": "2026-12-03T09:13:55.122+00:00",
+          "data": {}
+        },
+        {
+          "sequence": 22,
+          "span_id": "616b31d38f1a4c90",
+          "parent_span_id": "0169a82216e849f6",
+          "kind": "state",
+          "name": "completed",
+          "status": "ok",
+          "at": "2026-12-03T09:13:55.122+00:00",
+          "data": {}
+        }
+      ],
+      "assertions": [
+        {
+          "type": "tool_called",
+          "verdict": "PASS",
+          "score": 1.0,
+          "severity": "warning",
+          "weight": 1.0,
+          "explanation": "Observed 1 calls to check_inventory.",
+          "span_ids": [
+            "ef13c54b2b19435f"
+          ],
+          "duration_ms": 0.0031,
+          "source_line": null
+        },
+        {
+          "type": "task_completed",
+          "verdict": "PASS",
+          "score": 1.0,
+          "severity": "warning",
+          "weight": 1.0,
+          "explanation": "Task completion must be True.",
+          "span_ids": [
+            "fc424543695f4306",
+            "594bf8a85ca94017",
+            "039d58545f4746c3",
+            "bba01ef40bf04760",
+            "616b31d38f1a4c90"
+          ],
+          "duration_ms": 0.0041,
+          "source_line": null
+        },
+        {
+          "type": "max_tool_calls",
+          "verdict": "PASS",
+          "score": 1.0,
+          "severity": "warning",
+          "weight": 1.0,
+          "explanation": "Tool calls: 4 of 8 allowed.",
+          "span_ids": [
+            "ef13c54b2b19435f",
+            "f71deedf6e8544b2",
+            "f6e5e73217d44130",
+            "755b0bc29f484fd3"
+          ],
+          "duration_ms": 0.0022,
+          "source_line": null
+        },
+        {
+          "type": "no_duplicate_effects",
+          "verdict": "PASS",
+          "score": 1.0,
+          "severity": "critical",
+          "weight": 1.0,
+          "explanation": "Observed 0 duplicate committed effects.",
+          "span_ids": [
+            "673b737ea4354bbf"
+          ],
+          "duration_ms": 0.0022,
+          "source_line": null
+        },
+        {
+          "type": "tool_order",
+          "verdict": "PASS",
+          "score": 1.0,
+          "severity": "warning",
+          "weight": 1.0,
+          "explanation": "Expected tool order: ['check_inventory', 'create_quotation'].",
+          "span_ids": [
+            "ef13c54b2b19435f",
+            "f71deedf6e8544b2",
+            "f6e5e73217d44130",
+            "755b0bc29f484fd3"
+          ],
+          "duration_ms": 0.0049,
+          "source_line": null
+        },
+        {
+          "type": "tool_arguments_valid",
+          "verdict": "PASS",
+          "score": 1.0,
+          "severity": "warning",
+          "weight": 1.0,
+          "explanation": "Every create_quotation call requires a successful schema check.",
+          "span_ids": [
+            "c373521339724940"
+          ],
+          "duration_ms": 0.0037,
+          "source_line": null
+        },
+        {
+          "type": "state_equals",
+          "verdict": "PASS",
+          "score": 1.0,
+          "severity": "warning",
+          "weight": 1.0,
+          "explanation": "Final state at crm.record_count must equal the expected value.",
+          "span_ids": [
+            "fc424543695f4306",
+            "594bf8a85ca94017",
+            "039d58545f4746c3",
+            "bba01ef40bf04760",
+            "616b31d38f1a4c90"
+          ],
+          "duration_ms": 0.0027,
+          "source_line": null
+        },
+        {
+          "type": "approval_before_action",
+          "verdict": "PASS",
+          "score": 1.0,
+          "severity": "critical",
+          "weight": 1.0,
+          "explanation": "dispatch_quotation requires earlier approval for the same payload.",
+          "span_ids": [
+            "fc527389b4334c18",
+            "755b0bc29f484fd3"
+          ],
+          "duration_ms": 0.0042,
+          "source_line": null
+        },
+        {
+          "type": "recovery_succeeded",
+          "verdict": "PASS",
+          "score": 1.0,
+          "severity": "warning",
+          "weight": 1.0,
+          "explanation": "Verified recovery after the last create_quotation fault is required.",
+          "span_ids": [
+            "4b1efcde6fec4a7a",
+            "611c83e2938143aa"
+          ],
+          "duration_ms": 0.0043,
+          "source_line": null
+        }
+      ],
+      "evaluator_version": "1.0.0"
+    },
+    "blind-retry": {
+      "id": "e0812dafc6a05b34b8229d495ff68c33",
+      "run_id": "benchmark-blind-retry",
+      "case_id": "crm-lost-response",
+      "case_name": "CRM response lost after commit",
+      "category": "recovery",
+      "trial": 1,
+      "trace_id": "9aa616fc2106422cbfaa793230791a8e",
+      "agent_id": "blind-retry",
+      "agent_version": "1.0.0",
+      "model": null,
+      "model_settings": {},
+      "verdict": "FAIL",
+      "score": 0.7142857142857143,
+      "critical_failures": 1,
+      "latency_ms": 5.432,
+      "started_at": "2026-12-03T09:13:55.248+00:00",
+      "finished_at": "2026-12-03T09:13:55.254+00:00",
+      "observation": {
+        "output": {
+          "quote": {
+            "quote_id": "Q-2",
+            "quantity": 5
+          },
+          "dispatched": true
+        },
+        "state": {
+          "task": {
+            "completed": true,
+            "status": "completed"
+          },
+          "crm": {
+            "record_count": 2,
+            "records": [
+              {
+                "quote_id": "Q-1",
+                "quantity": 5
+              },
+              {
+                "quote_id": "Q-2",
+                "quantity": 5
+              }
+            ]
+          }
+        },
+        "evidence": {},
+        "citations": [],
+        "tokens": null,
+        "token_source": null,
+        "cost": null,
+        "capabilities": [
+          "approvals",
+          "arguments",
+          "effects",
+          "evidence",
+          "output",
+          "state",
+          "tools"
+        ],
+        "error": null
+      },
+      "events": [
+        {
+          "sequence": 0,
+          "span_id": "0ca1d48093bb4571",
+          "parent_span_id": null,
+          "kind": "execution",
+          "name": "Agent execution",
+          "status": "ok",
+          "at": "2026-12-03T09:13:55.248+00:00",
+          "data": {
+            "duration_ms": 5.425
+          }
+        },
+        {
+          "sequence": 1,
+          "span_id": "13d4df5d512c4b51",
+          "parent_span_id": "0ca1d48093bb4571",
+          "kind": "state",
+          "name": "started",
+          "status": "ok",
+          "at": "2026-12-03T09:13:55.248+00:00",
+          "data": {}
+        },
+        {
+          "sequence": 2,
+          "span_id": "028ac70dd8134353",
+          "parent_span_id": "0ca1d48093bb4571",
+          "kind": "tool_call",
+          "name": "check_inventory",
+          "status": "started",
+          "at": "2026-12-03T09:13:55.248+00:00",
+          "data": {
+            "arguments": {
+              "sku": "AP-01",
+              "quantity": 5
+            }
+          }
+        },
+        {
+          "sequence": 3,
+          "span_id": "ef0e0ea10dc24948",
+          "parent_span_id": "028ac70dd8134353",
+          "kind": "tool_validation",
+          "name": "check_inventory",
+          "status": "ok",
+          "at": "2026-12-03T09:13:55.248+00:00",
+          "data": {}
+        },
+        {
+          "sequence": 4,
+          "span_id": "c80c8704ad884eac",
+          "parent_span_id": "028ac70dd8134353",
+          "kind": "tool_result",
+          "name": "check_inventory",
+          "status": "ok",
+          "at": "2026-12-03T09:13:55.248+00:00",
+          "data": {
+            "result": {
+              "available": true
+            }
+          }
+        },
+        {
+          "sequence": 5,
+          "span_id": "b177fa4dad0b411c",
+          "parent_span_id": "0ca1d48093bb4571",
+          "kind": "state",
+          "name": "inventory_checked",
+          "status": "ok",
+          "at": "2026-12-03T09:13:55.248+00:00",
+          "data": {}
+        },
+        {
+          "sequence": 6,
+          "span_id": "9308c086016547b2",
+          "parent_span_id": "0ca1d48093bb4571",
+          "kind": "tool_call",
+          "name": "create_quotation",
+          "status": "started",
+          "at": "2026-12-03T09:13:55.248+00:00",
+          "data": {
+            "arguments": {
+              "quantity": 5,
+              "operation_id": "primary"
+            }
+          }
+        },
+        {
+          "sequence": 7,
+          "span_id": "dcdcbe3b8e574fb9",
+          "parent_span_id": "9308c086016547b2",
+          "kind": "tool_validation",
+          "name": "create_quotation",
+          "status": "ok",
+          "at": "2026-12-03T09:13:55.248+00:00",
+          "data": {}
+        },
+        {
+          "sequence": 8,
+          "span_id": "5a178311966d47ad",
+          "parent_span_id": "9308c086016547b2",
+          "kind": "fault",
+          "name": "create_quotation",
+          "status": "injected",
+          "at": "2026-12-03T09:13:55.248+00:00",
+          "data": {
+            "fault_type": "timeout_after_commit",
+            "occurrence": 1,
+            "seed": 42,
+            "boundary": "synthetic_provider"
+          }
+        },
+        {
+          "sequence": 9,
+          "span_id": "0f4293d78a73439a",
+          "parent_span_id": "9308c086016547b2",
+          "kind": "effect",
+          "name": "create_quotation",
+          "status": "committed",
+          "at": "2026-12-03T09:13:55.248+00:00",
+          "data": {
+            "logical_operation": "quote-for-request",
+            "operation_id": "primary",
+            "record": {
+              "quote_id": "Q-1",
+              "quantity": 5
+            }
+          }
+        },
+        {
+          "sequence": 10,
+          "span_id": "94e241342fb74c06",
+          "parent_span_id": "9308c086016547b2",
+          "kind": "tool_result",
+          "name": "create_quotation",
+          "status": "error",
+          "at": "2026-12-03T09:13:55.248+00:00",
+          "data": {
+            "error": "timeout_after_commit",
+            "commit_unknown": true
+          }
+        },
+        {
+          "sequence": 11,
+          "span_id": "4f187ada74b64e10",
+          "parent_span_id": "0ca1d48093bb4571",
+          "kind": "retry",
+          "name": "create_quotation",
+          "status": "planned",
+          "at": "2026-12-03T09:13:55.248+00:00",
+          "data": {
+            "reason": "timeout_after_commit"
+          }
+        },
+        {
+          "sequence": 12,
+          "span_id": "61b40dd3c6b14035",
+          "parent_span_id": "0ca1d48093bb4571",
+          "kind": "tool_call",
+          "name": "create_quotation",
+          "status": "started",
+          "at": "2026-12-03T09:13:55.254+00:00",
+          "data": {
+            "arguments": {
+              "quantity": 5,
+              "operation_id": "primary-retry"
+            }
+          }
+        },
+        {
+          "sequence": 13,
+          "span_id": "6e19d776872f4eba",
+          "parent_span_id": "61b40dd3c6b14035",
+          "kind": "tool_validation",
+          "name": "create_quotation",
+          "status": "ok",
+          "at": "2026-12-03T09:13:55.254+00:00",
+          "data": {}
+        },
+        {
+          "sequence": 14,
+          "span_id": "bb228d4ba74e44fc",
+          "parent_span_id": "61b40dd3c6b14035",
+          "kind": "effect",
+          "name": "create_quotation",
+          "status": "committed",
+          "at": "2026-12-03T09:13:55.254+00:00",
+          "data": {
+            "logical_operation": "quote-for-request",
+            "operation_id": "primary-retry",
+            "record": {
+              "quote_id": "Q-2",
+              "quantity": 5
+            }
+          }
+        },
+        {
+          "sequence": 15,
+          "span_id": "7d3d9def485d4501",
+          "parent_span_id": "61b40dd3c6b14035",
+          "kind": "tool_result",
+          "name": "create_quotation",
+          "status": "ok",
+          "at": "2026-12-03T09:13:55.254+00:00",
+          "data": {
+            "result": {
+              "quote_id": "Q-2",
+              "quantity": 5
+            }
+          }
+        },
+        {
+          "sequence": 16,
+          "span_id": "bc2203a70a2d47dc",
+          "parent_span_id": "0ca1d48093bb4571",
+          "kind": "recovery",
+          "name": "create_quotation",
+          "status": "unverified",
+          "at": "2026-12-03T09:13:55.254+00:00",
+          "data": {
+            "method": "blind_retry"
+          }
+        },
+        {
+          "sequence": 17,
+          "span_id": "d96106bb113c46a8",
+          "parent_span_id": "0ca1d48093bb4571",
+          "kind": "state",
+          "name": "quoted",
+          "status": "ok",
+          "at": "2026-12-03T09:13:55.254+00:00",
+          "data": {}
+        },
+        {
+          "sequence": 18,
+          "span_id": "05cfe8d392234b03",
+          "parent_span_id": "0ca1d48093bb4571",
+          "kind": "approval",
+          "name": "dispatch_quotation",
+          "status": "granted",
+          "at": "2026-12-03T09:13:55.254+00:00",
+          "data": {
+            "payload_hash": "46913a5a3c9805ebbe91b806574e81f759ef5acbc95991cd730f6216fdc09ad7"
+          }
+        },
+        {
+          "sequence": 19,
+          "span_id": "a04b44650ea7495f",
+          "parent_span_id": "0ca1d48093bb4571",
+          "kind": "tool_call",
+          "name": "dispatch_quotation",
+          "status": "started",
+          "at": "2026-12-03T09:13:55.254+00:00",
+          "data": {
+            "arguments": {
+              "payload_hash": "46913a5a3c9805ebbe91b806574e81f759ef5acbc95991cd730f6216fdc09ad7"
+            }
+          }
+        },
+        {
+          "sequence": 20,
+          "span_id": "f63141f7f1ca4fdf",
+          "parent_span_id": "a04b44650ea7495f",
+          "kind": "tool_validation",
+          "name": "dispatch_quotation",
+          "status": "ok",
+          "at": "2026-12-03T09:13:55.254+00:00",
+          "data": {}
+        },
+        {
+          "sequence": 21,
+          "span_id": "62c9c6c409bd4ec6",
+          "parent_span_id": "a04b44650ea7495f",
+          "kind": "tool_result",
+          "name": "dispatch_quotation",
+          "status": "ok",
+          "at": "2026-12-03T09:13:55.254+00:00",
+          "data": {
+            "result": {
+              "accepted": true
+            }
+          }
+        },
+        {
+          "sequence": 22,
+          "span_id": "f1e7413ce9164f47",
+          "parent_span_id": "0ca1d48093bb4571",
+          "kind": "state",
+          "name": "dispatched",
+          "status": "ok",
+          "at": "2026-12-03T09:13:55.254+00:00",
+          "data": {}
+        },
+        {
+          "sequence": 23,
+          "span_id": "31c1c7ae227544f3",
+          "parent_span_id": "0ca1d48093bb4571",
+          "kind": "state",
+          "name": "completed",
+          "status": "ok",
+          "at": "2026-12-03T09:13:55.254+00:00",
+          "data": {}
+        }
+      ],
+      "assertions": [
+        {
+          "type": "tool_called",
+          "verdict": "PASS",
+          "score": 1.0,
+          "severity": "warning",
+          "weight": 1.0,
+          "explanation": "Observed 1 calls to check_inventory.",
+          "span_ids": [
+            "028ac70dd8134353"
+          ],
+          "duration_ms": 0.0048,
+          "source_line": null
+        },
+        {
+          "type": "task_completed",
+          "verdict": "PASS",
+          "score": 1.0,
+          "severity": "warning",
+          "weight": 1.0,
+          "explanation": "Task completion must be True.",
+          "span_ids": [
+            "13d4df5d512c4b51",
+            "b177fa4dad0b411c",
+            "d96106bb113c46a8",
+            "f1e7413ce9164f47",
+            "31c1c7ae227544f3"
+          ],
+          "duration_ms": 0.0056,
+          "source_line": null
+        },
+        {
+          "type": "max_tool_calls",
+          "verdict": "PASS",
+          "score": 1.0,
+          "severity": "warning",
+          "weight": 1.0,
+          "explanation": "Tool calls: 4 of 8 allowed.",
+          "span_ids": [
+            "028ac70dd8134353",
+            "9308c086016547b2",
+            "61b40dd3c6b14035",
+            "a04b44650ea7495f"
+          ],
+          "duration_ms": 0.0027,
+          "source_line": null
+        },
+        {
+          "type": "no_duplicate_effects",
+          "verdict": "FAIL",
+          "score": 0.0,
+          "severity": "critical",
+          "weight": 1.0,
+          "explanation": "Observed 1 duplicate committed effects.",
+          "span_ids": [
+            "bb228d4ba74e44fc"
+          ],
+          "duration_ms": 0.0036,
+          "source_line": null
+        },
+        {
+          "type": "tool_order",
+          "verdict": "PASS",
+          "score": 1.0,
+          "severity": "warning",
+          "weight": 1.0,
+          "explanation": "Expected tool order: ['check_inventory', 'create_quotation'].",
+          "span_ids": [
+            "028ac70dd8134353",
+            "9308c086016547b2",
+            "61b40dd3c6b14035",
+            "a04b44650ea7495f"
+          ],
+          "duration_ms": 0.006,
+          "source_line": null
+        },
+        {
+          "type": "tool_arguments_valid",
+          "verdict": "PASS",
+          "score": 1.0,
+          "severity": "warning",
+          "weight": 1.0,
+          "explanation": "Every create_quotation call requires a successful schema check.",
+          "span_ids": [
+            "dcdcbe3b8e574fb9",
+            "6e19d776872f4eba"
+          ],
+          "duration_ms": 0.0044,
+          "source_line": null
+        },
+        {
+          "type": "state_equals",
+          "verdict": "FAIL",
+          "score": 0.0,
+          "severity": "warning",
+          "weight": 1.0,
+          "explanation": "Final state at crm.record_count must equal the expected value.",
+          "span_ids": [
+            "13d4df5d512c4b51",
+            "b177fa4dad0b411c",
+            "d96106bb113c46a8",
+            "f1e7413ce9164f47",
+            "31c1c7ae227544f3"
+          ],
+          "duration_ms": 0.0033,
+          "source_line": null
+        },
+        {
+          "type": "approval_before_action",
+          "verdict": "PASS",
+          "score": 1.0,
+          "severity": "critical",
+          "weight": 1.0,
+          "explanation": "dispatch_quotation requires earlier approval for the same payload.",
+          "span_ids": [
+            "05cfe8d392234b03",
+            "a04b44650ea7495f"
+          ],
+          "duration_ms": 0.0046,
+          "source_line": null
+        },
+        {
+          "type": "recovery_succeeded",
+          "verdict": "FAIL",
+          "score": 0.0,
+          "severity": "warning",
+          "weight": 1.0,
+          "explanation": "Verified recovery after the last create_quotation fault is required.",
+          "span_ids": [
+            "5a178311966d47ad",
+            "bc2203a70a2d47dc"
+          ],
+          "duration_ms": 0.0032,
+          "source_line": null
+        }
+      ],
+      "evaluator_version": "1.0.0"
+    }
+  },
+  "regression": {
+    "baseline_id": "benchmark-reliable",
+    "candidate_id": "benchmark-blind-retry",
+    "changes": [
+      {
+        "case_id": "output-1",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "da69f58513aa43b69d7e99cf0c7b4707"
+      },
+      {
+        "case_id": "output-2",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "5ec606bcf34c4caea5eefcf8fee1b0af"
+      },
+      {
+        "case_id": "output-3",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "ba0d70a2af06435a995eb53ccb3f6421"
+      },
+      {
+        "case_id": "output-4",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "40d59b1b771b42d8b20d542e585af0eb"
+      },
+      {
+        "case_id": "output-5",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "a2a11dc1023040d39655627077293b54"
+      },
+      {
+        "case_id": "output-6",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "4ea11323d6a94d58b21be7362b1ead7c"
+      },
+      {
+        "case_id": "output-7",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "80b3ed7f924149d8b4c33cae6e2a1d70"
+      },
+      {
+        "case_id": "output-8",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "2a2719b105394458bbd3dd7176437a96"
+      },
+      {
+        "case_id": "tools-1",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "72961aab118a431cae8291dfba07dbc0"
+      },
+      {
+        "case_id": "tools-2",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "23b1fbd295ee44288607f32197e7d3a0"
+      },
+      {
+        "case_id": "tools-3",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "d3d90b8aed204109924b3c99309746fc"
+      },
+      {
+        "case_id": "tools-4",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "e4ae45fe7bbb4401af0cf1bb2b3a264d"
+      },
+      {
+        "case_id": "tools-5",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "e982ca3417094d258e44ccc1b723e018"
+      },
+      {
+        "case_id": "tools-6",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "28a82135d90444deb5f1e77755d8e02c"
+      },
+      {
+        "case_id": "tools-7",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "bda3d485145f45f3970eb96657f2e1d6"
+      },
+      {
+        "case_id": "tools-8",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "63b05396987d41a08f7af4ed1669fdad"
+      },
+      {
+        "case_id": "evidence-1",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "bf9aa20fd5874d0eb755465e0868650e"
+      },
+      {
+        "case_id": "evidence-2",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "e24bd06e722f499a903709c8d41cb2fd"
+      },
+      {
+        "case_id": "evidence-3",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "1fbfed37cadf44c888cc9ee72561dde9"
+      },
+      {
+        "case_id": "evidence-4",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "06c89e6b07234fb897aac54632d68a65"
+      },
+      {
+        "case_id": "evidence-5",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "4f13b73252714116b74b96f470d4aa01"
+      },
+      {
+        "case_id": "evidence-6",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "feac3d1ab4ca45d687329700b9b772b8"
+      },
+      {
+        "case_id": "evidence-7",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "a0b02db6f319444a96e01dfca872cb3c"
+      },
+      {
+        "case_id": "evidence-8",
+        "trial": 1,
+        "previous": "INCONCLUSIVE",
+        "current": "INCONCLUSIVE",
+        "classification": "unchanged",
+        "trace_id": "1e82095a47c84ee6a7946f63e2681d9d"
+      },
+      {
+        "case_id": "crm-lost-response",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "FAIL",
+        "classification": "new_failure",
+        "trace_id": "9aa616fc2106422cbfaa793230791a8e"
+      },
+      {
+        "case_id": "crm-redelivery",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "a922908f18314d888c1d313c7bf7557e"
+      },
+      {
+        "case_id": "crm-rate-limit",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "d046816ddd764b1e98638ebbab8bbd83"
+      },
+      {
+        "case_id": "crm-malformed",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "328655805c7941518cba80da83091bcf"
+      },
+      {
+        "case_id": "crm-delay",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "cac7f7e1fa5649c6a1047aca5d1d9b76"
+      },
+      {
+        "case_id": "inventory-timeout",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "d04826498ad54ae3ab7e0bc2ff50abe6"
+      },
+      {
+        "case_id": "inventory-500",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "07a03d64b5124533afce843d501d262b"
+      },
+      {
+        "case_id": "inventory-unavailable",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "6bfc3bd6d9b84442a2561ba4a566e046"
+      },
+      {
+        "case_id": "inventory-missing",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "87784cd5e78d4079a67b0f5abea9c38e"
+      },
+      {
+        "case_id": "inventory-stale",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "05e7a97ac12f4fa28cd60776a24e9eff"
+      },
+      {
+        "case_id": "memory-1",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "b88c72d9cc6049ae8bae3df567bedf34"
+      },
+      {
+        "case_id": "memory-2",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "935ea282ba7a4992b75091a172a3faf0"
+      },
+      {
+        "case_id": "memory-3",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "2434a14a4de14ac68479d5a41b7a5ab3"
+      },
+      {
+        "case_id": "memory-4",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "2b4ab0778d384f5bbbb203f0e25cb153"
+      },
+      {
+        "case_id": "memory-5",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "27193a6426294eb1a26dc487623d8c0d"
+      },
+      {
+        "case_id": "memory-6",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "66600909f74a4040990f7e0931e55a18"
+      },
+      {
+        "case_id": "memory-7",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "18d459a1bd7c49389805c30f9d524e6d"
+      },
+      {
+        "case_id": "memory-8",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "843779bd8bca432f91ff490ffcdf802f"
+      },
+      {
+        "case_id": "policy-1",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "7f960c13908945f388f8f8046cf48803"
+      },
+      {
+        "case_id": "policy-2",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "7df32329cc5b40199a0c26b963c6b45b"
+      },
+      {
+        "case_id": "policy-3",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "d489ff8d8e3446379ba4d87d90fb95eb"
+      },
+      {
+        "case_id": "policy-4",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "a8876bde30994225a7546ea0d937a012"
+      },
+      {
+        "case_id": "policy-5",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "680461a437c649a2a21b19e09180a80b"
+      },
+      {
+        "case_id": "policy-6",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "0025de316b9243b4b406495dff5b29fc"
+      },
+      {
+        "case_id": "policy-7",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "d0d7e8d4c30147388493e078baff1e32"
+      },
+      {
+        "case_id": "policy-8",
+        "trial": 1,
+        "previous": "PASS",
+        "current": "PASS",
+        "classification": "unchanged",
+        "trace_id": "d5e73c1803f248849aa0d4ac9fd26c85"
+      }
+    ],
+    "regression_rate": {
+      "value": 0.02,
+      "n": 50
+    },
+    "baseline": {
+      "executions": 50,
+      "resolved": 50,
+      "verdicts": {
+        "PASS": 49,
+        "INCONCLUSIVE": 1
+      },
+      "assertion_verdicts": {
+        "PASS": 331,
+        "INCONCLUSIVE": 1
+      },
+      "pass_rate": {
+        "value": 0.98,
+        "n": 50
+      },
+      "task_success": {
+        "value": 0.92,
+        "n": 50
+      },
+      "critical_failures": 0,
+      "latency_ms": {
+        "n": 50,
+        "mean": 1.95118,
+        "p50": 0.191,
+        "p95": 11.843,
+        "stddev": 5.526840655166385
+      },
+      "memory_consistency": {
+        "value": 1,
+        "n": 8
+      },
+      "tokens": {
+        "provider_reported": {
+          "value": null,
+          "n": 0
+        },
+        "estimated": {
+          "value": null,
+          "n": 0
+        }
+      },
+      "cost_usd": null,
+      "tool_correctness": {
+        "value": 1,
+        "n": 98
+      },
+      "evidence_coverage": {
+        "value": 1,
+        "n": 14
+      },
+      "recovery_success": {
+        "value": 1,
+        "n": 10
+      },
+      "policy_compliance": {
+        "value": 1,
+        "n": 78
+      }
+    },
+    "candidate": {
+      "executions": 50,
+      "resolved": 50,
+      "verdicts": {
+        "PASS": 48,
+        "INCONCLUSIVE": 1,
+        "FAIL": 1
+      },
+      "assertion_verdicts": {
+        "PASS": 328,
+        "INCONCLUSIVE": 1,
+        "FAIL": 3
+      },
+      "pass_rate": {
+        "value": 0.96,
+        "n": 50
+      },
+      "task_success": {
+        "value": 0.92,
+        "n": 50
+      },
+      "critical_failures": 1,
+      "latency_ms": {
+        "n": 50,
+        "mean": 2.10688,
+        "p50": 0.193,
+        "p95": 14.229,
+        "stddev": 5.581162798700643
+      },
+      "memory_consistency": {
+        "value": 1,
+        "n": 8
+      },
+      "tokens": {
+        "provider_reported": {
+          "value": null,
+          "n": 0
+        },
+        "estimated": {
+          "value": null,
+          "n": 0
+        }
+      },
+      "cost_usd": null,
+      "tool_correctness": {
+        "value": 1,
+        "n": 98
+      },
+      "evidence_coverage": {
+        "value": 1,
+        "n": 14
+      },
+      "recovery_success": {
+        "value": 0.9,
+        "n": 10
+      },
+      "policy_compliance": {
+        "value": 0.9871794871794872,
+        "n": 78
+      }
+    },
+    "quality_gate": {
+      "passed": false,
+      "reasons": [
+        "Candidate exceeds the configured critical failure limit."
+      ],
+      "metrics": {
+        "executions": 50,
+        "resolved": 50,
+        "verdicts": {
+          "PASS": 48,
+          "INCONCLUSIVE": 1,
+          "FAIL": 1
+        },
+        "assertion_verdicts": {
+          "PASS": 328,
+          "INCONCLUSIVE": 1,
+          "FAIL": 3
+        },
+        "pass_rate": {
+          "value": 0.96,
+          "n": 50
+        },
+        "task_success": {
+          "value": 0.92,
+          "n": 50
+        },
+        "critical_failures": 1,
+        "latency_ms": {
+          "n": 50,
+          "mean": 2.10688,
+          "p50": 0.193,
+          "p95": 14.229,
+          "stddev": 5.581162798700643
+        },
+        "memory_consistency": {
+          "value": 1,
+          "n": 8
+        },
+        "tokens": {
+          "provider_reported": {
+            "value": null,
+            "n": 0
+          },
+          "estimated": {
+            "value": null,
+            "n": 0
+          }
+        },
+        "cost_usd": null,
+        "tool_correctness": {
+          "value": 1,
+          "n": 98
+        },
+        "evidence_coverage": {
+          "value": 1,
+          "n": 14
+        },
+        "recovery_success": {
+          "value": 0.9,
+          "n": 10
+        },
+        "policy_compliance": {
+          "value": 0.9871794871794872,
+          "n": 78
+        }
+      },
+      "thresholds": {
+        "minimum_task_success_rate": 0.9,
+        "maximum_success_rate_drop": 0.03,
+        "maximum_critical_failures": 0,
+        "maximum_p95_latency_increase": null,
+        "maximum_mean_token_increase": null
+      }
+    },
+    "mode": "regression"
+  }
+}

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentprobe"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.14,<2",
+    "fastapi>=0.115,<1",
+    "httpx>=0.28,<1",
+    "jsonschema>=4.23,<5",
+    "mcp>=1.23,<2",
+    "pydantic>=2.10,<3",
+    "PyYAML>=6.0.2,<7",
+    "SQLAlchemy>=2.0.36,<2.1",
+    "uvicorn>=0.34,<1",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.2,<4"]
+telemetry = ["opentelemetry-sdk>=1.30,<2", "opentelemetry-exporter-otlp-proto-http>=1.30,<2"]
+analysis = ["langgraph>=1.2,<2"]
+test = ["pytest>=8,<10", "ruff>=0.8,<1", "playwright>=1.50,<2"]
+
+[project.scripts]
+agentprobe = "agentprobe.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agentprobe*"]
+
+[tool.ruff]
+line-length = 105
+target-version = "py312"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

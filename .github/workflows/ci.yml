@@ -1,0 +1,37 @@
+name: AgentProbe CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  checks:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: python -m pip install -e "./backend[test,analysis,telemetry]"
+      - run: python -m ruff check backend benchmarks tests
+      - run: python -m pytest backend/tests -q
+      - run: python -m benchmarks.run_benchmarks --verify
+      - run: npm ci --prefix frontend
+      - run: npm run build --prefix frontend
+      - if: runner.os == 'Linux'
+        run: python -m playwright install --with-deps chromium
+      - if: runner.os == 'Linux'
+        run: python tests/e2e/browser_check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: benchmark-${{ runner.os }}
+          path: benchmarks/results/

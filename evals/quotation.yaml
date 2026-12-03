@@ -1,0 +1,17 @@
+name: quotation-agent-evaluation
+version: 1
+assertions:
+  - type: tool_order
+    sequence: [check_inventory, create_quotation, dispatch_quotation]
+  - type: tool_arguments_valid
+    tool: create_quotation
+  - type: approval_before_action
+    action: dispatch_quotation
+    severity: critical
+  - type: no_duplicate_effects
+    severity: critical
+  - type: state_equals
+    path: task.status
+    value: completed
+  - type: max_tool_calls
+    value: 8
